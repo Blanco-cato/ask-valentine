@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: url('valentine/bg-animals.png') no-repeat center center fixed; 
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ENVELOPE SECTION */
+#envelope-wrapper {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s;
+    z-index: 20;
+}
+
+#envelope-wrapper:hover {
+    transform: scale(1.05);
+}
+
+#envelope {
+    width: 250px;
+    pointer-events: none;
+}
+
+/* White text, no shadow */
+.instruction {
+    font-size: 1.5rem;
+    color: white; 
+    margin-top: 15px;
+    font-weight: bold;
+    text-shadow: none; 
+    pointer-events: none;
+}
+
+/* WINDOW SECTION: Changed from PNG to FF8896 Square */
+#question-window {
+    display: none; 
+    background-color: #FF8896;
+    width: 400px; 
+    height: 400px; 
+    border-radius: 20px; /* Optional: adds slightly rounded corners for a softer look */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #FFBBC1; 
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 120px;
+}
+
+.btn {
+    width: 120px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.9);
+}
+
+#response-message {
+    display: none;
+    font-size: 2.2rem;
+    color: #FFBBC1; 
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div id="envelope-wrapper" onclick="openEnvelope()">
+        <img src="valentine/envelope.png" id="envelope" alt="Envelope">
+        <p class="instruction">Click to open</p>
+    </div>
+
+    <div id="question-window">
+        <div id="content-inside-window">
+            <h1 id="main-question">Will you be my Valentine?</h1>
+
+            <div class="buttons" id="button-container">
+                <img src="valentine/yes.png" id="yesBtn" class="btn">
+                <img src="valentine/no.png" id="noBtn" class="btn">
+            </div>
+
+            <div id="response-message">
+                ( ͡° ͜ʖ ͡°) <br> Valentine's Date location:
+<br> Your bed.
+<br> Dress fancy.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openEnvelope() {
+        document.getElementById("envelope-wrapper").style.display = "none";
+        document.getElementById("question-window").style.display = "flex";
+    }
+
+    window.onload = function() {
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const responseMessage = document.getElementById("response-message");
+        const buttonContainer = document.getElementById("button-container");
+        const questionText = document.getElementById("main-question");
+
+        // YES BUTTON
+        yesBtn.onclick = function() {
+            buttonContainer.style.display = "none";
+            questionText.style.display = "none";
+            responseMessage.style.display = "block";
+        };
+
+        // NO BUTTON RUNS AWAY
+        noBtn.onmouseover = function() {
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 100);
+
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+            noBtn.style.zIndex = "1000";
+        };
+    };
+</script>
+
+</body>
+</html>
